@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flashcrowd API Protector</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="background-anim"></div>
+    <main class="dashboard">
+        <header>
+            <div class="logo">
+                <div class="pulse-ring"></div>
+                <h1>Flashcrowd Protector</h1>
+            </div>
+            <div class="header-right">
+                <div class="stats-pill">
+                    <span id="memory_usage">0.0</span> MB RAM
+                </div>
+                <button class="reset-btn" onclick="resetMetrics()">Reset Metrics</button>
+                <div class="status">
+                    <span class="indicator active"></span> System Online
+                </div>
+            </div>
+        </header>
+
+        <section class="metrics-grid">
+            <div class="card glass">
+                <h3>Total Requests</h3>
+                <div class="value" id="total_requests">0</div>
+                <div class="rps" id="total_rps">+0 req/s</div>
+                <div class="trend up">All traffic received</div>
+            </div>
+
+            <div class="card glass success">
+                <h3>Allowed Requests</h3>
+                <div class="value text-success" id="allowed_requests">0</div>
+                <div class="rps text-success" id="allowed_rps">+0 req/s</div>
+                <div class="trend up">Successfully served (200 OK)</div>
+            </div>
+
+            <div class="card glass danger">
+                <h3>Blocked Requests</h3>
+                <div class="value text-danger" id="blocked_requests">0</div>
+                <div class="rps text-danger" id="blocked_rps">+0 req/s</div>
+                <div class="trend down">Throttled (429 Too Many Requests)</div>
+            </div>
+
+            <div class="card glass highlight">
+                <h3>Current Active Limit</h3>
+                <div class="value text-highlight" id="active_limit">50</div>
+                <div class="trend neutral">Requests per second per client</div>
+            </div>
+        </section>
+
+
+
+        <section class="bottom-panel">
+            <div class="chart-container glass">
+                <h3>Live Traffic Velocity</h3>
+                <canvas id="trafficChart"></canvas>
+            </div>
+            <div class="event-log glass">
+                <h3>System Event Log</h3>
+                <div id="log_content" class="log-content"></div>
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
